@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Orientación vocacional para estudiantes de quinto de secundaria en el Perú.">
+<title>Rumbo | Tu futuro empieza hoy</title>
+<style>
+:root{
+  --ink:#263746;--muted:#657582;--cream:#fbf8f2;--white:#fff;
+  --sage:#dce9df;--sage-dark:#547566;--blue:#dce8f2;--blue-dark:#52728b;
+  --peach:#f6e2d7;--peach-dark:#a96f53;--lilac:#e9e2f1;--lilac-dark:#78658e;
+  --line:#e8e6e0;--shadow:0 12px 34px rgba(45,61,72,.08);--radius:20px;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 "Segoe UI",Arial,sans-serif}
+a{color:inherit;text-decoration:none} button,input,select{font:inherit}
+.container{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(251,248,242,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-size:1.35rem;font-weight:800;letter-spacing:-.5px}.brand span{color:var(--sage-dark)}
+nav{display:flex;gap:22px;align-items:center;font-size:.9rem;color:var(--muted)}
+nav a:hover{color:var(--sage-dark)}
+.menu-btn{display:none;border:0;background:var(--sage);padding:9px 12px;border-radius:10px}
+.hero{padding:76px 0 62px;background:linear-gradient(120deg,#f5eee4 0%,#eaf1ec 55%,#e9eff5 100%);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:44px}
+.eyebrow{display:inline-block;background:#fff9;padding:7px 13px;border-radius:30px;color:var(--sage-dark);font-size:.82rem;font-weight:700;letter-spacing:.04em}
+h1{font-size:clamp(2.5rem,5vw,4.4rem);line-height:1.06;letter-spacing:-2px;margin:18px 0}
+h1 em{font-style:normal;color:var(--sage-dark)}
+.lead{font-size:1.12rem;color:#596a73;max-width:590px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(.98)}
+.primary{background:var(--sage-dark);color:white}.secondary{background:white;color:var(--ink);border:1px solid var(--line)}
+.hero-art{background:#fff9;border:1px solid #fff;padding:26px;border-radius:30px;box-shadow:var(--shadow);transform:rotate(1deg)}
+.art-top{display:flex;justify-content:space-between;color:var(--muted);font-size:.82rem}
+.path{height:210px;position:relative;margin:18px 0 8px;background:linear-gradient(145deg,#e8efe9,#f3e8df);border-radius:22px;overflow:hidden}
+.path:before{content:"";position:absolute;width:290px;height:130px;border:4px dashed #8ca99a;border-radius:50%;transform:rotate(-28deg);left:18%;top:25%}
+.orb{position:absolute;border-radius:50%;display:grid;place-items:center;font-size:2rem;box-shadow:0 8px 18px #0001}
+.orb.one{background:#fff;width:74px;height:74px;left:12%;top:15%}.orb.two{background:#f8dfd0;width:86px;height:86px;right:13%;top:17%}.orb.three{background:#e2e8f2;width:68px;height:68px;left:48%;bottom:8%}
+.art-note{background:white;padding:13px 16px;border-radius:14px;font-size:.9rem;color:var(--muted)}
+section{padding:72px 0;scroll-margin-top:78px}
+.section-head{max-width:680px;margin-bottom:30px}
+.kicker{font-size:.78rem;text-transform:uppercase;letter-spacing:.13em;color:var(--sage-dark);font-weight:800}
+h2{font-size:clamp(1.8rem,3vw,2.55rem);line-height:1.15;letter-spacing:-.8px;margin:8px 0 12px}
+.section-head p,.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:23px;box-shadow:0 5px 20px #26374608}
+.card h3{margin:10px 0 7px;font-size:1.13rem}.card p{margin:0;color:var(--muted);font-size:.94rem}
+.icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem}
+.sage{background:var(--sage)}.blue{background:var(--blue)}.peach{background:var(--peach)}.lilac{background:var(--lilac)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel{padding:28px;border-radius:var(--radius);background:white;border:1px solid var(--line)}
+.panel.sage-bg{background:#edf3ee}.panel.blue-bg{background:#edf2f7}
+ul.clean{padding-left:19px;color:var(--muted);margin-bottom:0}ul.clean li{margin:7px 0}
+.tag{display:inline-block;padding:5px 10px;border-radius:30px;background:#f0f2ef;color:var(--sage-dark);font-size:.78rem;font-weight:700;margin:3px}
+.career-tool{background:white;border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+label{display:block;font-weight:700;font-size:.88rem;margin-bottom:6px}
+input,select{width:100%;padding:12px 13px;border:1px solid #dcdedb;border-radius:11px;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:var(--sage-dark);box-shadow:0 0 0 3px #dce9df}
+.result{margin-top:20px;padding:20px;background:#f4f7f3;border-radius:16px;display:none}
+.result.show{display:block}.result h3{margin:0 0 8px}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:12px}
+.result-grid div{background:#fff;padding:14px;border-radius:12px}
+.result-grid strong{display:block;margin-bottom:5px}
+.test-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:25px;align-items:start}
+.test-intro{background:var(--lilac);padding:28px;border-radius:22px}
+.question{padding:18px 0;border-bottom:1px solid var(--line)}
+.question p{font-weight:700;margin:0 0 10px}
+.options{display:flex;flex-wrap:wrap;gap:9px}
+.option{display:flex;align-items:center;gap:7px;border:1px solid var(--line);padding:8px 11px;border-radius:10px;background:#fff;font-size:.88rem;cursor:pointer}
+.option input{width:auto;accent-color:var(--sage-dark)}
+.test-result{display:none;margin-top:18px;padding:18px;border-radius:14px;background:#edf3ee}
+.test-result.show{display:block}
+footer{background:#293c47;color:#eaf0ed;padding:38px 0}
+footer p{color:#c6d0d0;font-size:.9rem;margin:8px 0}
+.small{font-size:.82rem;color:var(--muted)}\n.resource-link{color:var(--sage-dark);font-weight:700;text-decoration:underline;text-underline-offset:3px}.resource-link:hover{color:var(--ink)}
+@media(max-width:800px){.hero-grid,.test-wrap{grid-template-columns:1fr}.hero{padding:55px 0}.grid{grid-template-columns:repeat(2,1fr)}nav{display:none;position:absolute;top:72px;left:0;right:0;background:var(--cream);padding:18px 4%;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}nav.open{display:flex}.menu-btn{display:block}}
+@media(max-width:560px){.grid,.two-col,.form-grid,.result-grid{grid-template-columns:1fr}section{padding:52px 0}.hero-art{max-width:440px}.career-tool{padding:20px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="container nav">
+  <a class="brand" href="#inicio">rumbo<span>.</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+  <nav id="navLinks">
+   <a href="#explora">Explora</a><a href="#habilidades">Habilidades</a><a href="#elige">Elige tu carrera</a><a href="#recursos">Dónde estudiar</a><a href="#test">Test vocacional</a>
+  </nav>
+ </div>
+</header>
+<main>
+<section class="hero" id="inicio">
+ <div class="container hero-grid">
+  <div>
+   <span class="eyebrow">ORIENTACIÓN VOCACIONAL · 5.° DE SECUNDARIA</span>
+   <h1>Tu futuro no se adivina.<br><em>Se explora.</em></h1>
+   <p class="lead">Hay muchos caminos posibles y no tienes que tener todas las respuestas hoy. Conoce opciones, identifica tus fortalezas y toma decisiones con información.</p>
+   <div class="actions"><a class="btn primary" href="#explora">Explorar opciones</a><a class="btn secondary" href="#test">Hacer el test breve ↗</a></div>
+  </div>
+  <div class="hero-art" aria-label="Ilustración de caminos y metas">
+   <div class="art-top"><strong>MI RUTA, MI FUTURO</strong><span>01 / Explorar</span></div>
+   <div class="path"><div class="orb one">📚</div><div class="orb two">🌱</div><div class="orb three">✨</div></div>
+   <div class="art-note">Cada experiencia, pregunta y descubrimiento puede acercarte a una decisión que tenga sentido para ti.</div>
+  </div>
+ </div>
+</section>
+
+<section id="explora">
+ <div class="container">
+  <div class="section-head"><span class="kicker">01 · Conoce el panorama</span><h2>Hay más de una forma de construir tu futuro</h2><p>La elección depende de tus intereses, metas, recursos y estilo de aprendizaje. Investiga los planes de estudio y conversa con estudiantes y profesionales.</p></div>
+  <div class="grid">
+   <article class="card"><div class="icon sage">🎓</div><h3>Carreras universitarias</h3><p>Formación académica y profesional amplia, con grados y títulos universitarios. Suele combinar teoría, investigación y práctica.</p><span class="tag">Ej.: Derecho</span><span class="tag">Ingeniería</span><span class="tag">Psicología</span></article>
+   <article class="card"><div class="icon blue">🛠️</div><h3>Institutos superiores</h3><p>Programas técnicos y tecnológicos orientados a desarrollar competencias aplicadas para desempeñarte en un sector productivo.</p><span class="tag">Ej.: Diseño</span><span class="tag">Mecatrónica</span><span class="tag">Enfermería técnica</span></article>
+   <article class="card"><div class="icon peach">🧭</div><h3>Otras rutas formativas</h3><p>Cursos especializados, certificaciones, formación artística, emprendimiento o capacitación laboral pueden complementar tu camino.</p><span class="tag">Cursos</span><span class="tag">Certificaciones</span></article>
+  </div>
+  <div class="two-col" style="margin-top:22px">
+   <div class="panel sage-bg"><h3>¿Universidad o instituto?</h3><p class="muted">No hay una opción mejor para todos. Compara duración, costos, modalidad, prácticas, equipamiento, convenios, empleabilidad y posibilidades de continuar estudios.</p></div>
+   <div class="panel blue-bg"><h3>¿Dónde investigar en Perú?</h3><p class="muted">Revisa la oferta y licenciamiento en fuentes oficiales como SUNEDU (universidades) y MINEDU (institutos y escuelas). Ejemplos para iniciar tu búsqueda: UNMSM, UNI, PUCP, UNALM, TECSUP, SENATI e institutos públicos de tu región. Verifica siempre carreras, sedes y admisión vigentes.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="habilidades" style="background:#f4f2ec">
+ <div class="container">
+  <div class="section-head"><span class="kicker">02 · Conócete y prepárate</span><h2>Habilidades que te acompañan en cualquier carrera</h2><p>Las habilidades se desarrollan con práctica. No necesitas dominarlas todas antes de empezar.</p></div>
+  <div class="grid">
+   <article class="card"><div class="icon sage">💬</div><h3>Comunicación</h3><p>Expresar ideas con claridad, escuchar y adaptar el mensaje a distintas personas.</p></article>
+   <article class="card"><div class="icon blue">🧩</div><h3>Pensamiento crítico</h3><p>Analizar información, hacer preguntas y evaluar soluciones antes de decidir.</p></article>
+   <article class="card"><div class="icon peach">🤝</div><h3>Trabajo en equipo</h3><p>Colaborar, respetar opiniones, negociar y asumir responsabilidades.</p></article>
+   <article class="card"><div class="icon lilac">💡</div><h3>Creatividad</h3><p>Proponer ideas, experimentar y encontrar alternativas ante un reto.</p></article>
+   <article class="card"><div class="icon blue">📅</div><h3>Organización</h3><p>Planificar tareas, administrar el tiempo y sostener hábitos de estudio.</p></article>
+   <article class="card"><div class="icon sage">🌿</div><h3>Adaptabilidad</h3><p>Aprender de los errores, manejar cambios y actualizar tus conocimientos.</p></article>
+  </div>
+  <div class="panel" style="margin-top:22px"><h3>Habilidades específicas según el área</h3><div><span class="tag">Salud: empatía y atención al detalle</span><span class="tag">Ingeniería: razonamiento lógico</span><span class="tag">Arte y diseño: observación y creatividad</span><span class="tag">Educación: comunicación y paciencia</span><span class="tag">Negocios: análisis y negociación</span><span class="tag">Tecnología: resolución de problemas</span></div></div>
+ </div>
+</section>
+
+<section id="elige">
+ <div class="container">
+  <div class="section-head"><span class="kicker">03 · Tu primera idea</span><h2>Explora la carrera que tienes en mente</h2><p>Elige una opción para ver una orientación inicial. Si todavía no tienes una, selecciona “Aún no lo sé”: también es un buen punto de partida.</p></div>
+  <div class="career-tool">
+   <div class="form-grid">
+    <div><label for="career">Carrera o área que te interesa</label><select id="career">
+     <option value="">Selecciona una opción</option><option>Medicina</option><option>Enfermería</option><option>Psicología</option><option>Ingeniería de Sistemas</option><option>Ingeniería Civil</option><option>Administración</option><option>Derecho</option><option>Educación</option><option>Arquitectura</option><option>Diseño Gráfico</option><option>Gastronomía</option><option>Mecatrónica</option><option>Contabilidad</option><option>Aún no lo sé</option>
+    </select></div>
+    <div><label for="style">¿Qué tipo de formación te gustaría explorar?</label><select id="style"><option>Ambas opciones</option><option>Universidad</option><option>Instituto superior</option><option>Por ahora no lo sé</option></select></div>
+   </div>
+   <div class="actions"><button class="btn primary" id="showCareer">Ver orientación</button></div>
+   <div class="result" id="careerResult" aria-live="polite"></div>
+  </div>
+  <div class="two-col" style="margin-top:22px">
+   <div class="panel"><h3>Consejos para elegir con calma</h3><ul class="clean"><li>Identifica qué actividades disfrutas y cuáles te dan curiosidad.</li><li>Investiga cursos reales del plan de estudios, no solo el nombre de la carrera.</li><li>Habla con profesionales y pregunta cómo es un día habitual de trabajo.</li><li>Compara costos, becas, duración, ubicación y opciones de prácticas.</li><li>Recuerda: puedes cambiar de opinión y construir una trayectoria flexible.</li></ul></div>
+   <div class="panel"><h3>Preguntas que vale la pena hacer</h3><ul class="clean"><li>¿Qué problemas ayuda a resolver esta profesión?</li><li>¿Qué tareas realizaría en un día normal?</li><li>¿Qué habilidades necesito fortalecer?</li><li>¿Qué oportunidades existen en mi región y en el país?</li><li>¿La institución está autorizada y ofrece buenas prácticas?</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section id="recursos">
+ <div class="container">
+  <div class="section-head"><span class="kicker">04 · Investiga instituciones</span><h2>Webs para conocer carreras y dónde estudiarlas</h2><p>Consulta directamente la oferta académica, mallas curriculares, modalidades de ingreso, becas y procesos de admisión. Los enlaces llevan a páginas oficiales o portales públicos.</p></div>
+  <div class="grid">
+   <article class="card"><div class="icon sage">🏛️</div><h3>Portales oficiales para comparar</h3><p>Busca programas, instituciones y datos para decidir con información verificada.</p><p style="margin-top:12px"><a class="resource-link" href="https://www.tuni.pe/" target="_blank" rel="noopener">TUNI – información universitaria ↗</a></p><p><a class="resource-link" href="https://micarrera.trabajo.gob.pe/" target="_blank" rel="noopener">Mi Carrera – oferta y demanda laboral ↗</a></p><p><a class="resource-link" href="https://www.gob.pe/14408" target="_blank" rel="noopener">SUNEDU – consultar carreras universitarias ↗</a></p><p><a class="resource-link" href="https://www.gob.pe/38512" target="_blank" rel="noopener">MINEDU – educación universitaria ↗</a></p></article>
+   <article class="card"><div class="icon blue">🎓</div><h3>Universidades</h3><p>Revisa sus carreras, facultades, planes de estudio y admisión.</p><p style="margin-top:12px"><a class="resource-link" href="https://www.unmsm.edu.pe/" target="_blank" rel="noopener">UNMSM – Universidad Nacional Mayor de San Marcos ↗</a></p><p><a class="resource-link" href="https://www.uni.edu.pe/" target="_blank" rel="noopener">UNI – Universidad Nacional de Ingeniería ↗</a></p><p><a class="resource-link" href="https://www.pucp.edu.pe/" target="_blank" rel="noopener">PUCP – Pontificia Universidad Católica del Perú ↗</a></p><p><a class="resource-link" href="https://www.lamolina.edu.pe/" target="_blank" rel="noopener">UNALM – Universidad Nacional Agraria La Molina ↗</a></p></article>
+   <article class="card"><div class="icon peach">🧰</div><h3>Institutos superiores</h3><p>Explora programas técnicos, talleres, laboratorios y modalidades de estudio.</p><p style="margin-top:12px"><a class="resource-link" href="https://www.tecsup.edu.pe/" target="_blank" rel="noopener">TECSUP – formación tecnológica ↗</a></p><p><a class="resource-link" href="https://www.senati.edu.pe/" target="_blank" rel="noopener">SENATI – carreras profesionales técnicas ↗</a></p><p><a class="resource-link" href="https://www.gob.pe/minedu" target="_blank" rel="noopener">MINEDU – información educativa ↗</a></p></article>
+  </div>
+  <p class="small" style="margin-top:18px">Antes de postular, confirma que la institución, sede y programa estén autorizados o licenciados según corresponda. Los enlaces institucionales pueden cambiar.</p>
+ </div>
+</section>
+
+<section id="test" style="background:#f4f2ec">
+ <div class="container">
+  <div class="section-head"><span class="kicker">04 · Test exploratorio</span><h2>Descubre áreas que podrían interesarte</h2><p>Responde cinco preguntas. El resultado es una sugerencia para explorar, no un diagnóstico ni una decisión definitiva.</p></div>
+  <div class="test-wrap">
+   <div class="test-intro"><div class="icon lilac">🔎</div><h3>Una pausa para conocerte</h3><p>Piensa en lo que disfrutas hacer, no en lo que otras personas esperan de ti. Puedes repetir el test cuando tus intereses cambien.</p><p class="small">Marca una respuesta por pregunta para obtener tu resultado.</p></div>
+   <div class="career-tool">
+    <form id="quiz">
+     <div class="question"><p>1. ¿Qué actividad te entusiasma más?</p><div class="options">
+      <label class="option"><input type="radio" name="q1" value="salud" required> Ayudar y cuidar personas</label><label class="option"><input type="radio" name="q1" value="ingenieria"> Resolver retos técnicos</label><label class="option"><input type="radio" name="q1" value="creativo"> Crear algo original</label><label class="option"><input type="radio" name="q1" value="social"> Organizar y liderar</label>
+     </div></div>
+     <div class="question"><p>2. ¿Qué curso o tema te da más curiosidad?</p><div class="options">
+      <label class="option"><input type="radio" name="q2" value="salud" required> Biología y salud</label><label class="option"><input type="radio" name="q2" value="ingenieria"> Matemática y tecnología</label><label class="option"><input type="radio" name="q2" value="creativo"> Arte y comunicación</label><label class="option"><input type="radio" name="q2" value="social"> Historia y economía</label>
+     </div></div>
+     <div class="question"><p>3. En un proyecto grupal, ¿qué rol prefieres?</p><div class="options">
+      <label class="option"><input type="radio" name="q3" value="salud" required> Apoyar a quienes lo necesitan</label><label class="option"><input type="radio" name="q3" value="ingenieria"> Encontrar cómo funciona</label><label class="option"><input type="radio" name="q3" value="creativo"> Diseñar la presentación</label><label class="option"><input type="radio" name="q3" value="social"> Coordinar al equipo</label>
+     </div></div>
+     <div class="question"><p>4. ¿Qué entorno de trabajo imaginas?</p><div class="options">
+      <label class="option"><input type="radio" name="q4" value="salud" required> Hospital, clínica o comunidad</label><label class="option"><input type="radio" name="q4" value="ingenieria"> Laboratorio o entorno tecnológico</label><label class="option"><input type="radio" name="q4" value="creativo"> Estudio, taller o medios</label><label class="option"><input type="radio" name="q4" value="social"> Empresa, institución o proyecto</label>
+     </div></div>
+     <div class="question"><p>5. ¿Qué logro te haría sentir satisfacción?</p><div class="options">
+      <label class="option"><input type="radio" name="q5" value="salud" required> Mejorar la vida de alguien</label><label class="option"><input type="radio" name="q5" value="ingenieria"> Construir una solución útil</label><label class="option"><input type="radio" name="q5" value="creativo"> Comunicar una idea innovadora</label><label class="option"><input type="radio" name="q5" value="social"> Impulsar un proyecto o equipo</label>
+     </div></div>
+     <div class="actions"><button class="btn primary" id="showQuizResult" type="button">Ver mis áreas afines</button><button class="btn secondary" type="reset" id="resetQuiz">Volver a empezar</button></div>
+    </form>
+    <div class="test-result" id="testResult" aria-live="polite"></div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="container"><a class="brand" href="#inicio" style="color:white">rumbo<span>.</span></a><p>Una guía para explorar posibilidades y tomar decisiones informadas.</p><p class="small" style="color:#c6d0d0">Contenido orientativo. La oferta académica, los requisitos de admisión, costos y licenciamientos pueden cambiar. Confirma siempre la información en los canales oficiales de cada institución y autoridad educativa.</p><p class="small" style="color:#c6d0d0">© 2026 Rumbo · Orientación para estudiantes de 5.° de secundaria</p></div></footer>
+
+<script>
+const careerData = {
+ "Medicina":{area:"Salud",pros:"Impacto directo en la salud, variedad de especialidades y aprendizaje continuo.",cons:"Formación extensa, alta exigencia académica y emocional; turnos que pueden ser demandantes.",skills:"Biología, pensamiento científico, empatía, comunicación, disciplina y tolerancia al estrés.",jobs:"Atención clínica, investigación, salud pública, docencia y gestión sanitaria, según especialización y requisitos.",uni:"Universidades con programas de Medicina autorizados; verifica campos clínicos, acreditación y requisitos. Ejemplos para investigar: UNMSM, UPCH y UCSUR.",inst:"Para una ruta técnica relacionada, explora Enfermería técnica, laboratorio clínico o farmacia en institutos autorizados; no equivalen al título de médico.",tip:"Conversa con personal de salud y conoce la realidad de las guardias y prácticas antes de decidir."},
+ "Enfermería":{area:"Salud",pros:"Acompañamiento cercano a pacientes y oportunidades en distintos servicios de salud.",cons:"Trabajo por turnos, carga física y emocional y necesidad de actualización constante.",skills:"Empatía, observación, comunicación, trabajo en equipo y organización.",jobs:"Hospitales, clínicas, centros de salud, salud comunitaria, educación y gestión, según grado y habilitación.",uni:"Investiga programas universitarios de Enfermería y sus prácticas clínicas.",inst:"También existen programas técnicos de Enfermería en institutos autorizados; revisa alcance del título y continuidad de estudios.",tip:"Infórmate sobre las prácticas, los turnos y las responsabilidades reales de cada nivel formativo."},
+ "Psicología":{area:"Social y salud",pros:"Diversidad de campos: clínica, educativa, organizacional, comunitaria e investigación.",cons:"Requiere formación continua, límites éticos claros y manejo responsable de situaciones sensibles.",skills:"Escucha activa, análisis, comunicación, empatía y pensamiento crítico.",jobs:"Centros de salud, colegios, organizaciones, investigación, recursos humanos y proyectos sociales.",uni:"Busca universidades con formación práctica, supervisión y líneas de especialización.",inst:"Puedes explorar programas técnicos afines como acompañamiento educativo o gestión de recursos humanos, que no habilitan como psicólogo.",tip:"Distingue el interés por aconsejar a amigos del trabajo profesional basado en evaluación, evidencia y ética."},
+ "Ingeniería de Sistemas":{area:"Tecnología",pros:"Aplicaciones en muchos sectores, posibilidades de innovación y trabajo en equipos diversos.",cons:"Tecnologías que cambian rápido, aprendizaje permanente y tareas que pueden exigir largas horas frente a pantallas.",skills:"Lógica, matemática, programación, resolución de problemas y colaboración.",jobs:"Desarrollo de software, análisis de datos, ciberseguridad, soporte, infraestructura y gestión de proyectos.",uni:"Compara mallas de Ingeniería de Sistemas, Informática o Software; revisa laboratorios y proyectos.",inst:"Institutos tecnológicos ofrecen rutas en desarrollo de software, redes, soporte y ciberseguridad.",tip:"Prueba un curso introductorio de programación y crea un proyecto pequeño para conocer si disfrutas el proceso."},
+ "Ingeniería Civil":{area:"Ingeniería y construcción",pros:"Participación en infraestructura, transporte, vivienda y proyectos de impacto público.",cons:"Responsabilidad técnica alta, trabajo en obra y exposición a plazos y condiciones variables.",skills:"Matemática, física, visión espacial, planificación, comunicación y trabajo en equipo.",jobs:"Construcción, supervisión, diseño estructural, transporte, saneamiento y gestión de proyectos.",uni:"Investiga universidades con laboratorios, prácticas y formación en estructuras, geotecnia y transporte.",inst:"Puedes explorar programas técnicos en construcción civil, topografía o dibujo técnico como rutas relacionadas.",tip:"Visita una obra o conversa con profesionales para entender la diferencia entre oficina y campo."},
+ "Administración":{area:"Negocios y gestión",pros:"Versatilidad en sectores, emprendimientos y áreas funcionales de una organización.",cons:"Alta competencia y necesidad de demostrar resultados y actualizar habilidades digitales.",skills:"Organización, comunicación, análisis, liderazgo, negociación y manejo de datos.",jobs:"Operaciones, recursos humanos, logística, marketing, ventas, proyectos y emprendimiento.",uni:"Compara planes universitarios, prácticas, especialidades y convenios empresariales.",inst:"Carreras técnicas en administración, logística, marketing o gestión comercial ofrecen formación aplicada.",tip:"Participa en un proyecto escolar o voluntariado para probar cómo te va coordinando tareas y personas."},
+ "Derecho":{area:"Humanidades y sociedad",pros:"Defensa de derechos, análisis de problemas sociales y múltiples campos de especialización.",cons:"Lectura y estudio constantes, alta responsabilidad y competencia en algunas áreas.",skills:"Argumentación, lectura crítica, escritura, investigación, ética y negociación.",jobs:"Litigio, asesoría, sector público, empresas, conciliación, investigación y docencia, según requisitos.",uni:"Revisa clínicas jurídicas, prácticas, investigación y áreas de especialización de las universidades.",inst:"Puedes explorar programas técnicos administrativos o de asistencia legal, que no otorgan el título de abogado.",tip:"Lee casos y noticias desde distintas perspectivas; verifica si disfrutas argumentar con evidencia."},
+ "Educación":{area:"Educación y sociedad",pros:"Impacto en el aprendizaje, creatividad en el aula y contribución a la comunidad.",cons:"Planificación fuera del horario de clases y retos diversos de gestión y acompañamiento.",skills:"Comunicación, paciencia, creatividad, liderazgo, empatía y planificación.",jobs:"Docencia, tutoría, diseño educativo, gestión, formación y proyectos comunitarios.",uni:"Investiga especialidades, prácticas tempranas y formación pedagógica de universidades e institutos pedagógicos autorizados.",inst:"Los institutos y escuelas de educación superior pedagógica ofrecen rutas de formación docente según nivel y programa.",tip:"Apoya en tutorías o actividades educativas para descubrir si disfrutas enseñar."},
+ "Arquitectura":{area:"Diseño y construcción",pros:"Combina creatividad, técnica y transformación de espacios y ciudades.",cons:"Proyectos extensos, entregas exigentes y necesidad de equilibrar presupuesto, normas y diseño.",skills:"Dibujo, visión espacial, creatividad, matemática, comunicación y manejo de herramientas digitales.",jobs:"Diseño arquitectónico, urbanismo, visualización, construcción, patrimonio e interiorismo, según formación.",uni:"Revisa talleres, laboratorios, proyectos, software y prácticas de las universidades.",inst:"Puedes explorar dibujo técnico, modelado BIM o diseño de interiores en institutos como formación relacionada.",tip:"Arma un pequeño portafolio de dibujos, fotografías y propuestas de espacios."},
+ "Diseño Gráfico":{area:"Creatividad y comunicación",pros:"Variedad de proyectos, expresión visual y trabajo en sectores culturales y comerciales.",cons:"Plazos ajustados, revisión constante de propuestas y necesidad de actualizar herramientas.",skills:"Composición, tipografía, creatividad, comunicación visual, criterio y software de diseño.",jobs:"Estudios creativos, publicidad, editoriales, empresas, medios, diseño digital y trabajo independiente.",uni:"Busca programas universitarios de diseño y comunicación visual con portafolio y proyectos reales.",inst:"Institutos de diseño gráfico y comunicación visual suelen ofrecer formación técnica práctica.",tip:"Crea un portafolio con proyectos propios y aprende a explicar las decisiones detrás de cada diseño."},
+ "Gastronomía":{area:"Servicios y creatividad",pros:"Creatividad práctica, cultura culinaria y opciones en restaurantes, hoteles y emprendimientos.",cons:"Horarios intensos, trabajo de pie, presión en servicios y exigencia física.",skills:"Organización, higiene, creatividad, trabajo en equipo, precisión y manejo de costos.",jobs:"Cocina, pastelería, catering, hoteles, desarrollo de productos y emprendimientos.",uni:"Compara programas de gastronomía y gestión culinaria con prácticas y talleres.",inst:"Institutos especializados ofrecen formación técnica en cocina, pastelería y servicios.",tip:"Prueba trabajar en equipo en una cocina real y conoce sus normas de seguridad e higiene."},
+ "Mecatrónica":{area:"Tecnología e industria",pros:"Integra mecánica, electrónica y programación en soluciones automatizadas.",cons:"Exige bases técnicas sólidas y actualización frecuente; algunos puestos son industriales o de campo.",skills:"Matemática, física, electrónica, programación, diagnóstico y seguridad.",jobs:"Mantenimiento, automatización, robótica, control industrial y soporte técnico.",uni:"Investiga carreras universitarias de Mecatrónica, laboratorios y convenios industriales.",inst:"Institutos tecnológicos ofrecen programas técnicos en Mecatrónica, Electrónica y Automatización.",tip:"Experimenta con kits de robótica o electrónica y comprueba si disfrutas diagnosticar y construir."},
+ "Contabilidad":{area:"Negocios y análisis",pros:"Necesidad transversal en organizaciones y rutas hacia auditoría, tributación y finanzas.",cons:"Normas cambiantes, cierres con fechas límite y alta responsabilidad sobre datos.",skills:"Orden, ética, matemática, análisis, atención al detalle y herramientas digitales.",jobs:"Contabilidad, auditoría, tributación, costos, tesorería y análisis financiero, según formación.",uni:"Compara programas universitarios y oportunidades de prácticas en empresas.",inst:"La carrera técnica de Contabilidad puede ser una vía aplicada; verifica el título y sus alcances.",tip:"Explora presupuestos personales o de un proyecto para probar tu interés por los números y el orden."},
+ "Aún no lo sé":{area:"Exploración",pros:"Tienes la oportunidad de descubrir intereses sin apresurarte a elegir una etiqueta.",cons:"La incertidumbre puede sentirse incómoda; necesitarás investigar y probar opciones.",skills:"Curiosidad, autoconocimiento, investigación, comunicación y apertura al aprendizaje.",jobs:"Primero explora áreas; luego compara ocupaciones concretas, sus tareas y entornos laborales.",uni:"Asiste a ferias vocacionales y revisa planes de estudio de distintas universidades.",inst:"Visita institutos, talleres demostrativos y programas técnicos para conocer el aprendizaje práctico.",tip:"Elige tres áreas que te llamen la atención y realiza una pequeña experiencia de cada una."}
+};
+const careerSelect=document.getElementById('career');
+document.getElementById('showCareer').addEventListener('click',()=>{
+ const key=careerSelect.value, box=document.getElementById('careerResult');
+ if(!key){box.classList.add('show');box.innerHTML='<strong>Primero elige una carrera o área.</strong><p>Si aún no tienes una idea, selecciona “Aún no lo sé”.</p>';return;}
+ const d=careerData[key], preference=document.getElementById('style').value;
+ box.innerHTML=`<h3>${key} <span class="tag">${d.area}</span></h3>
+ <p>${d.tip}</p><div class="result-grid">
+ <div><strong>Ventajas</strong>${d.pros}</div><div><strong>Retos o contras</strong>${d.cons}</div>
+ <div><strong>Habilidades necesarias</strong>${d.skills}</div><div><strong>Oportunidades laborales</strong>${d.jobs}</div>
+ <div><strong>Dónde estudiar · Universidad</strong>${d.uni}</div><div><strong>Dónde estudiar · Instituto</strong>${d.inst}</div>
+ </div><p class="small" style="margin-top:12px">Preferencia indicada: ${preference}. La ruta técnica y la universitaria pueden tener alcances y títulos distintos; revisa siempre la información oficial.</p>`;
+ box.classList.add('show');
+});
+function calculateQuizResult(){
+ const form=document.getElementById('quiz');
+ const result=document.getElementById('testResult');
+ const scores={salud:0,ingenieria:0,creativo:0,social:0};
+ const unanswered=[];
+ for(let i=1;i<=5;i++){
+  const answer=form.querySelector(`input[name="q${i}"]:checked`);
+  if(!answer) unanswered.push(i); else scores[answer.value]++;
+ }
+ if(unanswered.length){
+  result.innerHTML=`<strong>¡Ya casi!</strong><p>Responde las preguntas ${unanswered.join(', ')} para que podamos sugerirte tus áreas afines.</p>`;
+  result.classList.add('show');
+  form.querySelector(`input[name="q${unanswered[0]}"]`).focus();
+  return;
+ }
+ const names={salud:"Salud y bienestar",ingenieria:"Ingeniería y tecnología",creativo:"Creatividad, diseño y comunicación",social:"Gestión, educación y ciencias sociales"};
+ const descriptions={
+ salud:"Podrías explorar Medicina, Enfermería, Nutrición, Obstetricia, Tecnología Médica o Psicología.",
+ ingenieria:"Podrías explorar Ingeniería de Sistemas, Civil, Mecatrónica, Electrónica, Ciencia de Datos o carreras técnicas tecnológicas.",
+ creativo:"Podrías explorar Diseño Gráfico, Arquitectura, Comunicación, Publicidad, Animación, Producción audiovisual o Gastronomía.",
+ social:"Podrías explorar Administración, Derecho, Educación, Economía, Gestión Pública, Recursos Humanos o Trabajo Social."
+ };
+ const max=Math.max(...Object.values(scores));
+ const winners=Object.keys(scores).filter(k=>scores[k]===max);
+ result.innerHTML=`<strong>${winners.length===1?'Tu área más marcada:':'Tus áreas con mayor puntaje:'} ${winners.map(k=>names[k]).join(' y ')}</strong><p>${winners.map(k=>descriptions[k]).join(' ')}</p><p class="small">Este resultado solo orienta tu exploración. Contrástalo con tus intereses, experiencias, habilidades y la información de cada programa.</p>`;
+ result.classList.add('show');
+}
+document.getElementById('showQuizResult').addEventListener('click',calculateQuizResult);
+document.getElementById('quiz').addEventListener('submit',function(e){e.preventDefault();calculateQuizResult();});
+document.getElementById('resetQuiz').addEventListener('click',()=>{document.getElementById('testResult').classList.remove('show');document.getElementById('testResult').innerHTML='';});
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+</script>
+</body>
+</html>
